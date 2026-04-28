@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Feet Shop ID</title>
+    <style>
+      :root {
+        --color-primary: #121212;
+        --color-secondary: #1e1e1e;
+        --color-accent: #ffd700;
+        --color-text: #e0e0e0;
+        --color-subtext: #b0b0b0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--color-primary);
+        color: var(--color-text);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: var(--color-secondary);
+        padding: 15px 20px;
+        text-align: center;
+        border-bottom: 3px solid var(--color-accent);
+        z-index: 1000;
+      }
+
+      header h1 {
+        color: var(--color-accent);
+        letter-spacing: 2px;
+      }
+
+      .login-container {
+        background-color: var(--color-secondary);
+        padding: 24px; /* dikurangi agar kotak lebih ringkas */
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+        width: 100%;
+        max-width: 360px; /* sedikit diperkecil */
+        margin-top: 80px;
+        border: 1px solid rgba(255, 215, 0, 0.12);
+      }
+
+      .login-container h2 {
+        text-align: center;
+        color: var(--color-accent);
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .form-group {
+        margin-bottom: 14px; /* jarak antar field disesuaikan */
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--color-text);
+        font-weight: 500;
+        font-size: 0.95em;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 8px; /* diperpendek agar kotak lebih kecil */
+        border: 1px solid #444;
+        border-radius: 4px;
+        background-color: #2a2a2a;
+        color: var(--color-text);
+        font-size: 0.95em;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--color-accent);
+        box-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 10px; /* sedikit diperkecil */
+        background-color: var(--color-accent);
+        color: #121212;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 0.95em;
+        text-transform: uppercase;
+        transition: background-color 0.3s, transform 0.2s;
+        margin-bottom: 12px;
+      }
+
+      .login-btn:hover {
+        background-color: #f0c500;
+        transform: translateY(-2px);
+      }
+
+      .register-link {
+        text-align: center;
+        color: var(--color-subtext);
+        margin-top: 15px;
+      }
+
+      .register-link a {
+        color: var(--color-accent);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+      }
+
+      .register-link a:hover {
+        color: #f0c500;
+        text-decoration: underline;
+      }
+
+      .demo-info {
+        background-color: rgba(255, 215, 0, 0.1);
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        font-size: 0.9em;
+        color: var(--color-subtext);
+        border-left: 3px solid var(--color-accent);
+      }
+
+      .demo-info strong {
+        color: var(--color-accent);
+      }
+
+      .error-message {
+        color: #ff6b6b;
+        font-size: 0.9em;
+        margin-top: 5px;
+        display: none;
+      }
+
+      footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background-color: var(--color-secondary);
+        text-align: center;
+        padding: 15px;
+        border-top: 1px solid #333;
+        color: var(--color-subtext);
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Feet Shop ID</h1>
+    </header>
+
+    <div class="login-container">
+      <h2>Login</h2>
+
+      <div class="demo-info">
+        <strong>Demo Akun:</strong><br />
+        👤 Pembeli: user@feet.com / user123<br />
+        ⚙️ Admin: admin@feet.com / admin123
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" required />
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+        <div class="error-message" id="errorMessage"></div>
+      </form>
+
+      <div class="register-link">
+        Belum punya akun? <a href="register.html">Daftar di sini</a>
+      </div>
+    </div>
+
+    <script>
+      function handleLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const errorMsg = document.getElementById("errorMessage");
+
+        // Demo credentials
+        const demoAccounts = [
+          {
+            email: "admin@feet.com",
+            password: "admin123",
+            role: "admin",
+            name: "Admin",
+          },
+          {
+            email: "user@feet.com",
+            password: "user123",
+            role: "user",
+            name: "User",
+          },
+        ];
+
+        // Check registered users in localStorage
+        const registeredUsers =
+          JSON.parse(localStorage.getItem("registeredUsers")) || [];
+
+        let loginValid = false;
+        let userRole = "";
+        let userName = "";
+
+        // Cek demo account
+        const demoUser = demoAccounts.find(
+          (acc) => acc.email === email && acc.password === password
+        );
+
+        if (demoUser) {
+          loginValid = true;
+          userRole = demoUser.role;
+          userName = demoUser.name;
+        } else {
+          // Cek registered users
+          const user = registeredUsers.find(
+            (u) => u.email === email && u.password === password
+          );
+          if (user) {
+            loginValid = true;
+            userRole = user.role || "user";
+            userName = user.name || "User";
+          }
+        }
+
+        if (loginValid) {
+          // Simpan data login ke localStorage
+          localStorage.setItem("userLoggedIn", "true");
+          localStorage.setItem("userName", userName);
+          localStorage.setItem("userEmail", email);
+          localStorage.setItem("userRole", userRole);
+
+          alert(`Selamat datang, ${userName}!`);
+
+          // Redirect ke toko (admin masih memiliki akses dashboard lewat navigasi)
+          window.location.href = "index.html";
+        } else {
+          errorMsg.style.display = "block";
+          errorMsg.textContent = "Email atau Password salah!";
+        }
+      }
+
+      // Check if already logged in
+      window.onload = function () {
+        if (localStorage.getItem("userLoggedIn") === "true") {
+          // Arahkan semua user (termasuk admin) ke toko utama supaya admin juga bisa membeli
+          window.location.href = "index.html";
+        }
+      };
+    </script>
+  </body>
+</html>

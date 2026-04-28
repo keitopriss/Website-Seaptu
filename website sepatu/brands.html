@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brands - Feet Shop ID</title>
+    <style>
+      /* Desain Elegan (Dark Mode dengan Aksen Emas) */
+      :root {
+        --color-primary: #121212;
+        --color-secondary: #1e1e1e;
+        --color-accent: #ffd700;
+        --color-text: #e0e0e0;
+        --color-subtext: #b0b0b0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--color-primary);
+        color: var(--color-text);
+      }
+
+      header {
+        background-color: var(--color-secondary);
+        color: var(--color-text);
+        padding: 20px;
+        text-align: center;
+        border-bottom: 3px solid var(--color-accent);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      h1 {
+        color: var(--color-accent);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      nav a {
+        color: var(--color-text);
+        margin: 0 12px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s, border-bottom 0.3s;
+        padding-bottom: 5px;
+      }
+
+      nav a:hover {
+        color: var(--color-accent);
+        border-bottom: 2px solid var(--color-accent);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+        background-color: var(--color-primary);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: var(--color-accent);
+        font-weight: 300;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* Styling Brands Cards */
+      .brands {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+      }
+
+      .brand {
+        background: var(--color-secondary);
+        border-radius: 12px;
+        padding: 20px;
+        width: calc(33.333% - 20px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+        border: 1px solid rgba(255, 215, 0, 0.1);
+        margin-bottom: 20px;
+      }
+
+      .brand:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5),
+          0 0 15px rgba(255, 215, 0, 0.4);
+      }
+
+      .brand img {
+        max-width: 100%;
+        height: 150px;
+        object-fit: contain; /* Menggunakan contain agar logo terlihat utuh */
+        border-radius: 8px;
+        margin-bottom: 10px;
+        background-color: #333;
+      }
+
+      .brand h3 {
+        margin: 10px 0;
+        color: var(--color-accent);
+      }
+
+      .brand p {
+        color: var(--color-subtext);
+        font-size: 0.95em;
+      }
+
+      .menu ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+      }
+      .menu li {
+        margin: 5px 0;
+      }
+      .menu a {
+        color: var(--color-subtext);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .menu a:hover {
+        color: var(--color-accent);
+        text-decoration: underline;
+      }
+
+      /* Tombol Lihat Produk */
+      .btn {
+        background-color: var(--color-accent);
+        color: #121212;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 15px;
+        font-weight: bold;
+        transition: background-color 0.3s, transform 0.2s;
+      }
+
+      .btn:hover {
+        background-color: #f0c500;
+        transform: scale(1.05);
+      }
+
+      /* Contact Section Styling */
+      .contact-section {
+        background: linear-gradient(
+          135deg,
+          var(--color-secondary) 0%,
+          rgba(255, 215, 0, 0.05) 100%
+        );
+        border-radius: 15px;
+        padding: 40px;
+        border: 2px solid rgba(255, 215, 0, 0.2);
+        margin: 40px 0;
+      }
+
+      .contact-section h2 {
+        margin-bottom: 40px;
+        font-size: 2em;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .contact-card {
+        background-color: var(--color-primary);
+        padding: 25px;
+        border-radius: 12px;
+        border-left: 4px solid var(--color-accent);
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(255, 215, 0, 0.2);
+      }
+
+      .contact-card-icon {
+        font-size: 2.5em;
+        margin-bottom: 15px;
+        color: var(--color-accent);
+      }
+
+      .contact-card h3 {
+        color: var(--color-accent);
+        margin: 15px 0 10px 0;
+        text-transform: uppercase;
+        font-size: 1.1em;
+        letter-spacing: 1px;
+      }
+
+      .contact-card p {
+        color: var(--color-text);
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .contact-card a {
+        color: var(--color-accent);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+      }
+
+      .contact-card a:hover {
+        color: #f0c500;
+        text-decoration: underline;
+      }
+
+      .contact-info-text {
+        text-align: center;
+        color: var(--color-subtext);
+        font-size: 1.1em;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--color-secondary);
+        color: var(--color-subtext);
+        text-align: center;
+        padding: 15px;
+        margin-top: 40px;
+        border-top: 1px solid #333;
+      }
+
+      /* Responsiveness */
+      @media (max-width: 992px) {
+        .brand {
+          width: calc(50% - 15px);
+        }
+      }
+      @media (max-width: 600px) {
+        .brand {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Feet Shop ID</h1>
+      <p>Brands Sepatu Ternama</p>
+      <nav id="main-nav"></nav>
+    </header>
+
+    <div class="container">
+      <h2>Brand Eksklusif Kami</h2>
+      <p style="text-align: center; color: var(--color-subtext)">
+        Temukan produk unggulan dari setiap merek dengan mengklik tombol **Lihat
+        Produk**.
+      </p>
+      <div class="brands">
+        <div class="brand">
+          <img
+            src="https://www.inspireuplift.com/resizer/?image=https://cdn.inspireuplift.com/uploads/images/seller_products/31212/1704442049_18.png&width=600&height=600&quality=90&format=auto&fit=pad"
+            alt="Nike"
+          />
+          <h3>Nike</h3>
+          <p>Inovasi dan teknologi terdepan untuk performa atletik.</p>
+          <div class="menu">
+            <strong>Kategori:</strong>
+            <ul>
+              <li>
+                <a href="index.html?brand=nike">Sneakers Lifestyle</a>
+              </li>
+              <li><a href="index.html?brand=nike">Sepatu Lari</a></li>
+              <li>
+                <a href="index.html?brand=nike">Sepatu Basket</a>
+              </li>
+              <li>
+                <a href="index.html?brand=nike">Sepatu Casual</a>
+              </li>
+            </ul>
+          </div>
+          <a href="index.html?brand=nike" class="btn">Lihat Produk</a>
+        </div>
+
+        <div class="brand">
+          <img
+            src="https://static.vecteezy.com/system/resources/previews/019/136/412/large_2x/adidas-logo-adidas-icon-free-free-vector.jpg"
+            alt="Adidas"
+          />
+          <h3>Adidas</h3>
+          <p>Gaya klasik abadi yang dipadukan dengan sentuhan modern.</p>
+          <div class="menu">
+            <strong>Kategori:</strong>
+            <ul>
+              <li>
+                <a href="index.html?brand=adidas">Sepatu Olahraga</a>
+              </li>
+              <li>
+                <a href="index.html?brand=adidas">Sneakers Casual</a>
+              </li>
+              <li>
+                <a href="index.html?brand=adidas">Sepatu Lari</a>
+              </li>
+              <li>
+                <a href="index.html?brand=adidas">Boots & Hiking</a>
+              </li>
+            </ul>
+          </div>
+          <a href="index.html?brand=adidas" class="btn">Lihat Produk</a>
+        </div>
+
+        <div class="brand">
+          <img
+            src="https://assets.turbologo.com/blog/en/2021/07/31044756/Puma_logo.png"
+            alt="Puma"
+          />
+          <h3>Puma</h3>
+          <p>Kecepatan, gaya urban, dan kolaborasi streetwear terbaik.</p>
+          <div class="menu">
+            <strong>Kategori:</strong>
+            <ul>
+              <li><a href="index.html?brand=puma">Sepatu Lari</a></li>
+              <li>
+                <a href="index.html?brand=puma">Sandal Santai</a>
+              </li>
+              <li>
+                <a href="index.html?brand=puma">Sepatu Casual</a>
+              </li>
+              <li><a href="index.html?brand=puma">Sepatu Gym</a></li>
+            </ul>
+          </div>
+          <a href="index.html?brand=puma" class="btn">Lihat Produk</a>
+        </div>
+
+        <div class="brand">
+          <img
+            src="https://fashion-archive.com/wp-content/uploads/2020/08/a11b4bb3ba448d1fa402ac3dc62cc91f.jpg"
+            alt="Converse"
+          />
+          <h3>Converse</h3>
+          <p>Ikon budaya pop dengan desain kanvas yang serbaguna.</p>
+          <div class="menu">
+            <strong>Kategori:</strong>
+            <ul>
+              <li>
+                <a href="index.html?brand=converse">Chuck Taylor Series</a>
+              </li>
+              <li>
+                <a href="index.html?brand=converse">Sepatu Formal</a>
+              </li>
+              <li>
+                <a href="index.html?brand=converse">Sepatu Kasual</a>
+              </li>
+              <li>
+                <a href="index.html?brand=converse">Sepatu Anak</a>
+              </li>
+            </ul>
+          </div>
+          <a href="index.html?brand=converse" class="btn">Lihat Produk</a>
+        </div>
+
+        <div class="brand">
+          <img
+            src="https://www.pixelstalk.net/wp-content/uploads/2016/05/Best-Vans-Logo-Wallpapers-HD.jpg"
+            alt="Vans"
+          />
+          <h3>Vans</h3>
+          <p>Brand autentik untuk penggemar skateboard dan gaya alternatif.</p>
+          <div class="menu">
+            <strong>Kategori:</strong>
+            <ul>
+              <li><a href="index.html?brand=vans">Old Skool</a></li>
+              <li><a href="index.html?brand=vans">Slip-On</a></li>
+              <li><a href="index.html?brand=vans">Authentic</a></li>
+              <li>
+                <a href="index.html?brand=vans">Sepatu Casual</a>
+              </li>
+            </ul>
+          </div>
+          <a href="index.html?brand=vans" class="btn">Lihat Produk</a>
+        </div>
+
+        <div class="brand">
+          <img
+            src="https://logos.yrucd.com/wp-content/uploads/2024/06/Emblem-New-Balance.jpg"
+            alt="New Balance"
+          />
+          <h3>New Balance</h3>
+          <p>Kenyamanan superior dan gaya retro yang kembali populer.</p>
+          <div class="menu">
+            <strong>Kategori:</strong>
+            <ul>
+              <li>
+                <a href="index.html?brand=newbalance">Gaya Retro Klasik</a>
+              </li>
+              <li>
+                <a href="index.html?brand=newbalance">Sepatu Lari Premium</a>
+              </li>
+              <li>
+                <a href="index.html?brand=newbalance">Sepatu Casual</a>
+              </li>
+              <li>
+                <a href="index.html?brand=newbalance">Sepatu Anak</a>
+              </li>
+            </ul>
+          </div>
+          <a href="index.html?brand=newbalance" class="btn">Lihat Produk</a>
+        </div>
+
+        <div class="brand">
+          <img src="https://logodix.com/logo/583601.jpg" alt="Sketchers" />
+          <h3>Sketchers</h3>
+          <p>
+            Mendedikasikan diri untuk kenyamanan dengan teknologi Memory Foam.
+          </p>
+          <div class="menu">
+            <strong>Kategori:</strong>
+            <ul>
+              <li>
+                <a href="index.html?brand=sketchers">Sepatu Jalan Kaki</a>
+              </li>
+              <li>
+                <a href="index.html?brand=sketchers">Slip-On Santai</a>
+              </li>
+              <li>
+                <a href="index.html?brand=sketchers">Sepatu Lari</a>
+              </li>
+              <li>
+                <a href="index.html?brand=sketchers">Sepatu Casual</a>
+              </li>
+            </ul>
+          </div>
+          <a href="index.html?brand=sketchers" class="btn">Lihat Produk</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="contact-section">
+        <h2>📞 Hubungi Kami</h2>
+
+        <p class="contact-info-text">
+          Kami siap melayani Anda dengan sebaik-baiknya. Jangan ragu untuk
+          menghubungi tim kami melalui berbagai saluran komunikasi di bawah.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-card-icon">✉️</div>
+            <h3>Email</h3>
+            <p>
+              Hubungi kami melalui email untuk pertanyaan atau keluhan produk:
+            </p>
+            <p style="margin-top: 12px">
+              <a href="mailto:info@footshopid.com">info@footshopid.com</a>
+            </p>
+            <p
+              style="
+                color: var(--color-subtext);
+                font-size: 0.9em;
+                margin-top: 10px;
+              "
+            >
+              Respon dalam 24 jam
+            </p>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-icon">📱</div>
+            <h3>Telepon / WhatsApp</h3>
+            <p>Hubungi kami secara langsung untuk bantuan cepat:</p>
+            <p style="margin-top: 12px">
+              <a href="https://wa.me/628123456789">+62 812-3456-7890</a>
+            </p>
+            <p
+              style="
+                color: var(--color-subtext);
+                font-size: 0.9em;
+                margin-top: 10px;
+              "
+            >
+              Senin - Minggu: 08:00 - 21:00 WIB
+            </p>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-icon">📍</div>
+            <h3>Alamat Toko</h3>
+            <p>Kunjungi toko kami secara langsung:</p>
+            <p style="margin-top: 12px">
+              Jl. Sepatu No. 123<br />
+              Jakarta Pusat, Indonesia<br />
+              Kode Pos: 12345
+            </p>
+            <p
+              style="
+                color: var(--color-subtext);
+                font-size: 0.9em;
+                margin-top: 10px;
+              "
+            >
+              Buka setiap hari
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2023 Feet Shop ID. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script>
+      // --- LOGIKA NAVIGASI BARU (MENUNJU KE PROFILE.HTML) ---
+      function updateNav() {
+        const navElement = document.getElementById("main-nav");
+        const isLoggedIn = localStorage.getItem("userLoggedIn") === "true";
+        const userRole = localStorage.getItem("userRole") || "user";
+        
+        // Layout Navigasi Konsisten dengan index.html
+        navElement.innerHTML = `
+          <a href="index.html">Beranda</a>
+          <a href="brands.html">Brands</a>
+          <a href="index.html#products">Produk</a>
+          ${
+            userRole === "admin"
+              ? '<a href="orders_admin.html">Orders</a>'
+              : '<a href="orders_user.html">Orders</a>'
+          }
+          ${
+            userRole === "admin"
+              ? '<a href="delivery_admin.html">Pengantaran</a>'
+              : '<a href="delivery_user.html">Pengantaran</a>'
+          }
+          <a href="index.html#contact">Kontak</a>
+          
+          <a href="profile.html" style="color: #FFD700; font-weight: bold;">
+             ${isLoggedIn ? '👤 Akun Saya' : '🔐 Login / Daftar'}
+          </a>
+        `;
+      }
+      // --- AKHIR LOGIKA NAVIGASI ---
+
+      // Panggil fungsi navigasi saat halaman dimuat
+      window.onload = updateNav;
+    </script>
+  </body>
+</html>

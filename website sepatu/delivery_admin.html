@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengantaran - Admin - Feet Shop ID</title>
+    <style>
+      :root {
+        --color-primary: #121212;
+        --color-secondary: #1e1e1e;
+        --color-accent: #ffd700;
+        --color-text: #e0e0e0;
+        --color-subtext: #b0b0b0;
+        --color-success: #28a745;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--color-primary);
+        color: var(--color-text);
+      }
+      header {
+        background-color: var(--color-secondary);
+        padding: 20px;
+        text-align: center;
+        border-bottom: 3px solid var(--color-accent);
+      }
+      nav a {
+        color: var(--color-text);
+        margin: 0 12px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      nav a:hover {
+        color: var(--color-accent);
+      }
+      .container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+      }
+      .delivery-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .delivery-item {
+        background: var(--color-secondary);
+        border-radius: 10px;
+        padding: 20px;
+        border-left: 5px solid var(--color-accent);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      }
+      .complete-btn {
+        background-color: var(--color-success);
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 15px;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+      .complete-btn:hover {
+        background-color: #218838;
+      }
+      footer {
+        background-color: var(--color-secondary);
+        color: var(--color-subtext);
+        text-align: center;
+        padding: 15px;
+        margin-top: 40px;
+        border-top: 1px solid #333;
+      }
+    </style>
+    
+    <script>
+        const role = localStorage.getItem("userRole");
+        if (role !== "admin") {
+            window.location.replace("delivery_user.html");
+        }
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>Feet Shop ID</h1>
+      <p>Pengantaran - Admin</p>
+      <nav id="main-nav"></nav>
+    </header>
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>🚚 Pesanan Dalam Perjalanan</h2>
+        <button onclick="window.location.reload()" style="background:#333; color:white; border:1px solid #555; padding:8px 15px; cursor:pointer;">🔄 Refresh</button>
+      </div>
+      
+      <div class="delivery-list" id="deliveryList"></div>
+    </div>
+
+    <script>
+      // --- LOGIKA NAVIGASI ---
+      function updateNav() {
+        const navElement = document.getElementById("main-nav");
+        const isLoggedIn = localStorage.getItem("userLoggedIn") === "true";
+        
+        navElement.innerHTML = `
+          <a href="index.html">Beranda</a>
+          <a href="brands.html">Brands</a>
+          <a href="index.html#products">Produk</a>
+          <a href="orders_admin.html">Orders</a>
+          <a href="delivery_admin.html" style="color: #FFD700;">Pengantaran</a>
+          <a href="index.html#contact">Kontak</a>
+          <a href="profile.html" style="font-weight: bold;">👤 Akun Saya</a>
+        `;
+      }
+
+      window.onload = function () {
+        updateNav();
+        loadDeliveryOrders();
+      };
+
+      function loadDeliveryOrders() {
+        const deliveryOrders = JSON.parse(localStorage.getItem("deliveryOrders")) || [];
+        const deliveryList = document.getElementById("deliveryList");
+        deliveryList.innerHTML = "";
+        
+        if (deliveryOrders.length === 0) {
+          const p = document.createElement("p");
+          p.style.color = "var(--color-subtext)";
+          p.style.textAlign = "center";
+          p.innerHTML = "Tidak ada kurir yang sedang jalan.<br>Silakan proses pesanan di menu <b>Orders</b> terlebih dahulu.";
+          deliveryList.appendChild(p);
+          return;
+        }
+        
+        const reversed = [...deliveryOrders].reverse();
+        reversed.forEach((item) => {
+          const cleanId = item.id.replace("#", "");
+          const div = document.createElement("div");
+          div.className = "delivery-item";
+          div.id = `delivery-${cleanId}`;
+          div.innerHTML = `
+            <h3 style="color: var(--color-accent)">${item.id} - ${item.status}</h3>
+            <p><strong>Produk:</strong> ${item.product}</p>
+            <p><strong>Pelanggan:</strong> ${item.customer}</p>
+            <p><strong>Alamat:</strong> ${item.address}</p>
+            <p><strong>Waktu Kirim:</strong> ${item.timestamp}</p>
+            <button class="complete-btn" onclick="completeDelivery('${item.id}')">✅ Konfirmasi Sampai (Selesai)</button>
+          `;
+          deliveryList.appendChild(div);
+        });
+      }
+
+      // --- PERBAIKAN LOGIKA SELESAI PENGANTARAN ---
+      function completeDelivery(orderIdFull) {
+        if (!confirm(`Konfirmasi: Pesanan ${orderIdFull} telah sampai di pelanggan?`)) return;
+          
+        // 1. PINDAHKAN KE RIWAYAT (HISTORY)
+        let deliveryHistory = JSON.parse(localStorage.getItem("deliveryHistory")) || [];
+        let deliveryOrders = JSON.parse(localStorage.getItem("deliveryOrders")) || [];
+        
+        // Cari data yang mau diselesaikan
+        const currentOrder = deliveryOrders.find(o => o.id === orderIdFull);
+        
+        if (currentOrder) {
+            // Update status & waktu
+            currentOrder.status = "Selesai Dikirim";
+            currentOrder.completionTime = new Date().toLocaleString("id-ID");
+            deliveryHistory.push(currentOrder);
+        }
+        
+        // Simpan History
+        localStorage.setItem("deliveryHistory", JSON.stringify(deliveryHistory));
+        
+        // 2. HAPUS DARI LIST PENGANTARAN AKTIF
+        deliveryOrders = deliveryOrders.filter((i) => i.id !== orderIdFull);
+        localStorage.setItem("deliveryOrders", JSON.stringify(deliveryOrders));
+
+        // 3. UPDATE STATUS DI DATABASE UTAMA (ORDERS)
+        // Ini langkah kunci agar di menu Orders tidak muncul lagi sebagai 'waiting' atau 'pending'
+        let mainOrders = JSON.parse(localStorage.getItem("orders")) || [];
+        const mainIndex = mainOrders.findIndex(o => o.id === orderIdFull);
+        
+        if (mainIndex !== -1) {
+            mainOrders[mainIndex].status = "Selesai Dikirim"; // Ubah statusnya
+            localStorage.setItem("orders", JSON.stringify(mainOrders));
+        }
+        
+        alert(`Pesanan ${orderIdFull} telah Selesai Dikirim.`);
+        loadDeliveryOrders(); // Refresh tampilan
+      }
+    </script>
+
+    <footer><p>&copy; 2023 Feet Shop ID. Semua Hak Dilindungi.</p></footer>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders - Redirecting</title>
+    <script>
+      (function () {
+        const role = localStorage.getItem("userRole") || "user";
+        const target =
+          role === "admin" ? "orders_admin.html" : "orders_user.html";
+        window.location.replace(target);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to the correct Orders page...</p>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Feet Shop ID</title>
+    <style>
+      :root {
+        --color-primary: #121212;
+        --color-secondary: #1e1e1e;
+        --color-accent: #ffd700;
+        --color-text: #e0e0e0;
+        --color-subtext: #b0b0b0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--color-primary);
+        color: var(--color-text);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: var(--color-secondary);
+        padding: 15px 20px;
+        text-align: center;
+        border-bottom: 3px solid var(--color-accent);
+        z-index: 1000;
+      }
+
+      header h1 {
+        color: var(--color-accent);
+        letter-spacing: 2px;
+      }
+
+      .register-container {
+        background-color: var(--color-secondary);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        width: 100%;
+        max-width: 450px;
+        margin-top: 80px;
+        border: 2px solid rgba(255, 215, 0, 0.2);
+      }
+
+      .register-container h2 {
+        text-align: center;
+        color: var(--color-accent);
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--color-text);
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #444;
+        border-radius: 6px;
+        background-color: #2a2a2a;
+        color: var(--color-text);
+        font-size: 1em;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--color-accent);
+        box-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+      }
+
+      .register-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: var(--color-accent);
+        color: #121212;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1em;
+        text-transform: uppercase;
+        transition: background-color 0.3s, transform 0.2s;
+        margin-bottom: 15px;
+      }
+
+      .register-btn:hover {
+        background-color: #f0c500;
+        transform: translateY(-2px);
+      }
+
+      .login-link {
+        text-align: center;
+        color: var(--color-subtext);
+        margin-top: 15px;
+      }
+
+      .login-link a {
+        color: var(--color-accent);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+      }
+
+      .login-link a:hover {
+        color: #f0c500;
+        text-decoration: underline;
+      }
+
+      .info-box {
+        background-color: rgba(255, 215, 0, 0.1);
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        font-size: 0.9em;
+        color: var(--color-subtext);
+        border-left: 3px solid var(--color-accent);
+      }
+
+      .error-message {
+        color: #ff6b6b;
+        font-size: 0.9em;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .success-message {
+        color: #51cf66;
+        font-size: 0.9em;
+        margin-top: 5px;
+        display: none;
+      }
+
+      footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background-color: var(--color-secondary);
+        text-align: center;
+        padding: 15px;
+        border-top: 1px solid #333;
+        color: var(--color-subtext);
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Feet Shop ID</h1>
+    </header>
+
+    <div class="register-container">
+      <h2>Daftar Akun Baru</h2>
+
+      <div class="info-box">
+        Daftarkan akun Anda untuk mulai berbelanja di Feet Shop ID. Akun yang
+        Anda buat hanya untuk pembeli.
+      </div>
+
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="fullname">Nama Lengkap:</label>
+          <input type="text" id="fullname" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" required minlength="6" />
+          <small
+            style="color: var(--color-subtext); margin-top: 5px; display: block"
+            >Minimal 6 karakter</small
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Konfirmasi Password:</label>
+          <input type="password" id="confirm-password" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Nomor Telepon:</label>
+          <input type="tel" id="phone" required />
+        </div>
+
+        <div class="form-group">
+          <label for="address">Alamat:</label>
+          <textarea
+            id="address"
+            rows="3"
+            style="
+              padding: 12px;
+              border: 1px solid #444;
+              border-radius: 6px;
+              background-color: #2a2a2a;
+              color: var(--color-text);
+            "
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="register-btn">Daftar</button>
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+      </form>
+
+      <div class="login-link">
+        Sudah punya akun? <a href="login.html">Login di sini</a>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2023 Feet Shop ID. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script>
+      function handleRegister(event) {
+        event.preventDefault();
+
+        const fullname = document.getElementById("fullname").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirm-password").value;
+        const phone = document.getElementById("phone").value;
+        const address = document.getElementById("address").value;
+        const errorMsg = document.getElementById("errorMessage");
+        const successMsg = document.getElementById("successMessage");
+
+        // Reset messages
+        errorMsg.style.display = "none";
+        successMsg.style.display = "none";
+
+        // Validasi
+        if (password !== confirmPassword) {
+          errorMsg.textContent =
+            "Password dan Konfirmasi Password tidak cocok!";
+          errorMsg.style.display = "block";
+          return;
+        }
+
+        // Cek email sudah terdaftar
+        const registeredUsers =
+          JSON.parse(localStorage.getItem("registeredUsers")) || [];
+        if (registeredUsers.find((u) => u.email === email)) {
+          errorMsg.textContent = "Email sudah terdaftar! Gunakan email lain.";
+          errorMsg.style.display = "block";
+          return;
+        }
+
+        // Simpan user baru (hanya bisa user/pembeli)
+        const newUser = {
+          name: fullname,
+          email: email,
+          password: password,
+          phone: phone,
+          address: address,
+          role: "user", // User daftar hanya bisa sebagai pembeli
+          registeredDate: new Date().toLocaleString("id-ID"),
+        };
+
+        registeredUsers.push(newUser);
+        localStorage.setItem(
+          "registeredUsers",
+          JSON.stringify(registeredUsers)
+        );
+
+        successMsg.textContent =
+          "Pendaftaran berhasil! Anda akan diarahkan ke halaman login...";
+        successMsg.style.display = "block";
+
+        // Redirect ke login setelah 2 detik
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 2000);
+      }
+    </script>
+  </body>
+</html>

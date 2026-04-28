@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengantaran - User - Feet Shop ID</title>
+    <style>
+      :root {
+        --color-primary: #121212;
+        --color-secondary: #1e1e1e;
+        --color-accent: #ffd700;
+        --color-text: #e0e0e0;
+        --color-subtext: #b0b0b0;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--color-primary);
+        color: var(--color-text);
+      }
+      header {
+        background-color: var(--color-secondary);
+        padding: 20px;
+        text-align: center;
+        border-bottom: 3px solid var(--color-accent);
+      }
+      nav a {
+        color: var(--color-text);
+        margin: 0 12px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      nav a:hover {
+        color: var(--color-accent);
+      }
+      .container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+      }
+      .delivery-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .delivery-item {
+        background: var(--color-secondary);
+        border-radius: 10px;
+        padding: 20px;
+        border-left: 5px solid #444; /* Warna netral untuk user */
+      }
+      footer {
+        background-color: var(--color-secondary);
+        color: var(--color-subtext);
+        text-align: center;
+        padding: 15px;
+        margin-top: 40px;
+        border-top: 1px solid #333;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Feet Shop ID</h1>
+      <p>Pengantaran Saya</p>
+      <nav id="main-nav"></nav>
+    </header>
+    <div class="container">
+      <h2>Pesanan Dalam Pengantaran</h2>
+      <div class="delivery-list" id="deliveryList"></div>
+      <p
+        id="noDeliveryMessage"
+        style="text-align: center; color: var(--color-subtext); display: none"
+      >
+        Tidak ada pesanan dalam proses pengantaran saat ini.
+      </p>
+    </div>
+
+    <script>
+      // --- LOGIKA NAVIGASI BARU (MENUNJU KE PROFILE.HTML) ---
+      function updateNav() {
+        const navElement = document.getElementById("main-nav");
+        const isLoggedIn = localStorage.getItem("userLoggedIn") === "true";
+        const userRole = localStorage.getItem("userRole") || "user";
+
+        navElement.innerHTML = `
+          <a href="index.html">Beranda</a>
+          <a href="brands.html">Brands</a>
+          <a href="index.html#products">Produk</a>
+          ${
+            userRole === "admin"
+              ? '<a href="orders_admin.html">Orders</a>'
+              : '<a href="orders_user.html">Orders</a>'
+          }
+          ${
+            userRole === "admin"
+              ? '<a href="delivery_admin.html">Pengantaran</a>'
+              : '<a href="delivery_user.html">Pengantaran</a>'
+          }
+          <a href="index.html#contact">Kontak</a>
+          
+          <a href="profile.html" style="color: #FFD700; font-weight: bold;">
+             ${isLoggedIn ? "👤 Akun Saya" : "🔐 Login / Daftar"}
+          </a>
+        `;
+      }
+      // --- AKHIR LOGIKA NAVIGASI ---
+
+      window.onload = function () {
+        updateNav();
+        loadDeliveryOrders();
+      };
+
+      function loadDeliveryOrders() {
+        const deliveryOrders =
+          JSON.parse(localStorage.getItem("deliveryOrders")) || [];
+        const deliveryList = document.getElementById("deliveryList");
+        const noDeliveryMessage = document.getElementById("noDeliveryMessage");
+
+        deliveryList.innerHTML = "";
+
+        if (deliveryOrders.length === 0) {
+          noDeliveryMessage.style.display = "block";
+          return;
+        }
+        noDeliveryMessage.style.display = "none";
+
+        const userName = localStorage.getItem("userName") || "";
+        const userRole = localStorage.getItem("userRole") || "user";
+
+        // Balik urutan agar yang terbaru di atas
+        [...deliveryOrders].reverse().forEach((item) => {
+          // Filter: User biasa hanya melihat pesanan miliknya sendiri
+          if (userRole !== "admin" && item.customer !== userName) return;
+
+          const cleanId = item.id.replace("#", "");
+          const div = document.createElement("div");
+          div.className = "delivery-item";
+          div.id = `delivery-${cleanId}`;
+          div.innerHTML = `
+            <h3 style="color: var(--color-accent)">${item.id} - ${item.status}</h3>
+            <p><strong>Produk:</strong> ${item.product}</p>
+            <p><strong>Pelanggan:</strong> ${item.customer}</p>
+            <p><strong>Alamat:</strong> ${item.address}</p>
+            <p><strong>Waktu Kirim:</strong> ${item.timestamp}</p>
+          `;
+          deliveryList.appendChild(div);
+        });
+      }
+    </script>
+
+    <footer><p>&copy; 2023 Feet Shop ID. Semua Hak Dilindungi.</p></footer>
+  </body>
+</html>
